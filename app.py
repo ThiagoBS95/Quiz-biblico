@@ -259,7 +259,19 @@ def resultado(modo):
 
 @app.route("/pistas", methods=["GET", "POST"])
 def pistas():
-    personagens = PISTAS_PERSONAGENS
+    personagens_todos = PISTAS_PERSONAGENS
+
+    # Níveis de dificuldade disponíveis (1, 2, 3...)
+    niveis_disponiveis = sorted({p.get("nivel", 1) for p in personagens_todos})
+
+    try:
+        nivel_dificuldade = int(request.values.get("nivel_dificuldade", str(min(niveis_disponiveis))))
+    except ValueError:
+        nivel_dificuldade = min(niveis_disponiveis)
+
+    # Lista apenas dos casos deste nível de dificuldade
+    personagens = [p for p in personagens_todos if p.get("nivel", 1) == nivel_dificuldade]
+    personagens = personagens or personagens_todos
 
     try:
         indice = int(request.values.get("idx", "0"))
@@ -267,14 +279,19 @@ def pistas():
         indice = 0
 
     try:
-        nivel = int(request.values.get("nivel", "1"))
+        pistas_reveladas = int(request.values.get("pistas_reveladas", "1"))
     except ValueError:
-        nivel = 1
+        pistas_reveladas = 1
 
     try:
-        pontos = int(request.values.get("pontos", "0"))
+        pontos_totais = int(request.values.get("pontos", "0"))
     except ValueError:
-        pontos = 0
+        pontos_totais = 0
+
+    try:
+        acertos_nivel = int(request.values.get("acertos_nivel", "0"))
+    except ValueError:
+        acertos_nivel = 0
 
     if indice < 0 or indice >= len(personagens):
         indice = 0
@@ -283,34 +300,61 @@ def pistas():
 
     if request.method == "POST":
         acao = request.form.get("acao", "")
+        personagem_atual = personagens[indice]
+        resposta_correta = personagem_atual["resposta"]
+
         if acao == "chutar":
             palpite = (request.form.get("palpite", "") or "").strip()
-            resposta_correta = personagens[indice]["resposta"]
             if palpite and palpite.lower() == resposta_correta.lower():
-                pontos += 1
+                pontos_totais += 1
+                acertos_nivel += 1
                 mensagem = "Acertou! Era " + resposta_correta + "."
                 indice += 1
-                nivel = 1
-                if indice >= len(personagens):
-                    return redirect(url_for("resultado_pistas", pontos=pontos, total=len(personagens)))
+                pistas_reveladas = 1
             else:
                 mensagem = "Ainda não. Pense em mais uma pista."
-                if nivel < len(personagens[indice]["pistas"]):
-                    nivel += 1
+                if pistas_reveladas < len(personagem_atual["pistas"]):
+                    pistas_reveladas += 1
                 else:
                     mensagem = "Resposta: " + resposta_correta + ". Vamos para o próximo."
                     indice += 1
-                    nivel = 1
-                    if indice >= len(personagens):
-                        return redirect(url_for("resultado_pistas", pontos=pontos, total=len(personagens)))
+                    pistas_reveladas = 1
+
         elif acao == "pular":
             indice += 1
-            nivel = 1
-            if indice >= len(personagens):
-                return redirect(url_for("resultado_pistas", pontos=pontos, total=len(personagens)))
+            pistas_reveladas = 1
+
+        # Verificações de fim do nível
+        if indice >= len(personagens):
+            total_nivel = len(personagens)
+            minimo_para_passar = (total_nivel + 1) // 2
+
+            if acertos_nivel >= minimo_para_passar:
+                # Tenta avançar para o próximo nível de dificuldade
+                pos_nivel = niveis_disponiveis.index(nivel_dificuldade)
+                if pos_nivel + 1 < len(niveis_disponiveis):
+                    proximo_nivel = niveis_disponiveis[pos_nivel + 1]
+                    return redirect(url_for(
+                        "pistas",
+                        nivel_dificuldade=proximo_nivel,
+                        idx=0,
+                        pistas_reveladas=1,
+                        pontos=pontos_totais,
+                        acertos_nivel=0,
+                    ))
+                else:
+                    # Concluiu todos os níveis
+                    total_personagens = len(personagens_todos)
+                    return redirect(url_for("resultado_pistas", pontos=pontos_totais, total=total_personagens))
+            else:
+                # Não passou para o próximo nível
+                total_ate_agora = sum(len([p for p in personagens_todos if p.get("nivel", 1) == n])
+                                       for n in niveis_disponiveis
+                                       if n <= nivel_dificuldade)
+                return redirect(url_for("resultado_pistas", pontos=pontos_totais, total=total_ate_agora))
 
     personagem_atual = personagens[indice]
-    pistas_visiveis = personagem_atual["pistas"][:nivel]
+    pistas_visiveis = personagem_atual["pistas"][:pistas_reveladas]
 
     html = """
     <html>
@@ -336,8 +380,8 @@ def pistas():
     <body>
         <div class='container'>
             <a class='btn-home' title='Voltar ao menu' href='""" + url_for("index") + """'>⌂</a>
-            <div class='meta'>Jogo das Pistas (Detetive) | Personagem """ + str(indice + 1) + """ de """ + str(len(personagens)) + """ | Pontos: """ + str(pontos) + """</div>
-            <h1>Tente descobrir quem é!</h1>
+            <div class='meta'>Jogo das Pistas (Detetive) | Nível """ + str(nivel_dificuldade) + """ | Caso """ + str(indice + 1) + """ de """ + str(len(personagens)) + """ | Pontos: """ + str(pontos_totais) + """</div>
+            <h1>Tente descobrir: pode ser um personagem ou uma passagem bíblica!</h1>
     """
 
     for i, pista in enumerate(pistas_visiveis, start=1):
@@ -351,10 +395,12 @@ def pistas():
     html += """
             <form method='post'>
                 <input type='hidden' name='idx' value='""" + str(indice) + """'>
-                <input type='hidden' name='nivel' value='""" + str(nivel) + """'>
-                <input type='hidden' name='pontos' value='""" + str(pontos) + """'>
-                <label for='palpite'>Seu palpite (nome do personagem):</label>
-                <input type='text' name='palpite' id='palpite' placeholder='Ex.: Noé, Davi ...' required>
+                <input type='hidden' name='nivel_dificuldade' value='""" + str(nivel_dificuldade) + """'>
+                <input type='hidden' name='pistas_reveladas' value='""" + str(pistas_reveladas) + """'>
+                <input type='hidden' name='pontos' value='""" + str(pontos_totais) + """'>
+                <input type='hidden' name='acertos_nivel' value='""" + str(acertos_nivel) + """'>
+                <label for='palpite'>Seu palpite (personagem ou passagem):</label>
+                <input type='text' name='palpite' id='palpite' placeholder='Ex.: Noé, Davi, João 3:16 ...' required>
                 <div>
                     <button type='submit' name='acao' value='chutar'>Chutar</button>
                     <button type='submit' name='acao' value='pular' class='btn-secondary'>Pular para o próximo</button>

@@ -173,6 +173,7 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "B",
         "explicacao": "O relato da criação se encontra em Gênesis capítulos 1 e 2.",
+        "nivel": 1,
     },
     {
         "pergunta": "Quem foi usado por Jeová para conduzir os israelitas na saída do Egito?",
@@ -183,6 +184,7 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "B",
         "explicacao": "Moisés foi usado por Jeová para libertar Israel do Egito. (Êxodo 3:10)",
+        "nivel": 1,
     },
     {
         "pergunta": "Qual livro bíblico contém muitos cânticos e orações poéticas a Jeová?",
@@ -193,6 +195,7 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "C",
         "explicacao": "O livro de Salmos contém cânticos e orações inspiradas.",
+        "nivel": 1,
     },
     {
         "pergunta": "Quem escreveu a maioria das cartas (epístolas) cristãs gregas?",
@@ -203,6 +206,7 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "B",
         "explicacao": "O apóstolo Paulo escreveu grande parte das cartas cristãs. (2 Pedro 3:15, 16)",
+        "nivel": 1,
     },
     {
         "pergunta": "Qual rei de Israel é conhecido por ter pedido sabedoria a Jeová em vez de riquezas?",
@@ -213,6 +217,7 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "B",
         "explicacao": "Salomão pediu sabedoria para julgar o povo. (1 Reis 3:9-12)",
+        "nivel": 2,
     },
     {
         "pergunta": "Qual apóstolo negou Jesus três vezes antes de o galo cantar?",
@@ -223,6 +228,7 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "B",
         "explicacao": "Pedro negou Jesus três vezes, mas depois se arrependeu profundamente. (Mateus 26:69-75)",
+        "nivel": 2,
     },
     {
         "pergunta": "Em qual livro encontramos uma visão detalhada dos eventos do fim deste sistema de coisas?",
@@ -233,6 +239,7 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "A",
         "explicacao": "O livro de Revelação (Apocalipse) contém muitas visões proféticas sobre o futuro.",
+        "nivel": 2,
     },
     {
         "pergunta": "Quem foi o apóstolo conhecido como 'filho do trovão' junto com seu irmão?",
@@ -243,6 +250,7 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "A",
         "explicacao": "Tiago e João foram chamados de 'filhos do trovão'. (Marcos 3:17)",
+        "nivel": 2,
     },
     {
         "pergunta": "Qual profeta teve a visão de um vale cheio de ossos secos que voltaram à vida?",
@@ -253,6 +261,7 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "A",
         "explicacao": "Ezequiel teve a visão do vale de ossos secos. (Ezequiel 37:1-10)",
+        "nivel": 3,
     },
     {
         "pergunta": "Em qual capítulo da Bíblia encontramos a expressão 'novo céu e nova terra'?",
@@ -263,6 +272,62 @@ PERGUNTAS_ADULTOS = [
         },
         "correta": "A",
         "explicacao": "Jeová promete 'novos céus e nova terra' em Isaías 65:17.",
+        "nivel": 3,
+    },
+    {
+        "pergunta": "Qual profeta interpretou o sonho de Nabucodonosor sobre uma grande imagem feita de diferentes metais?",
+        "alternativas": {
+            "A": "Jeremias",
+            "B": "Daniel",
+            "C": "Ezequiel",
+        },
+        "correta": "B",
+        "explicacao": "Daniel interpretou o sonho da grande imagem, mostrando a sucessão de potências mundiais. (Daniel 2)",
+        "nivel": 3,
+    },
+    {
+        "pergunta": "Em qual carta encontramos a descrição detalhada do amor cristão, muitas vezes lida em casamentos?",
+        "alternativas": {
+            "A": "Romanos 12",
+            "B": "1 Coríntios 13",
+            "C": "Gálatas 5",
+        },
+        "correta": "B",
+        "explicacao": "1 Coríntios 13 descreve as qualidades do amor cristão.",
+        "nivel": 3,
+    },
+    {
+        "pergunta": "Qual salmo fala de forma poética sobre Jeová como nosso Pastor, que nos conduz a pastos verdejantes?",
+        "alternativas": {
+            "A": "Salmo 1",
+            "B": "Salmo 23",
+            "C": "Salmo 91",
+        },
+        "correta": "B",
+        "explicacao": "O Salmo 23 descreve Jeová como o Pastor amoroso que cuida de suas ovelhas.",
+        "nivel": 1,
+    },
+    {
+        "pergunta": "Segundo Tiago 1:13, quem não tenta a ninguém com o mal?",
+        "alternativas": {
+            "A": "Jeová Deus",
+            "B": "Jesus Cristo",
+            "C": "O Diabo",
+        },
+        "correta": "A",
+        "explicacao": "Tiago 1:13 mostra que Jeová não tenta a ninguém com o mal.",
+        "nivel": 2,
+    },
+    {
+        "pergunta": "Qual livro bíblico destaca a importância da sabedoria prática para a vida diária, com muitos provérbios curtos?",
+        "alternativas": {
+            "A": "Provérbios",
+            "B": "Eclesiastes",
+            "C": "Jó",
+        },
+        "correta": "A",
+        "explicacao": "O livro de Provérbios traz conselhos práticos para a vida diária.",
+        "nivel": 1,
     },
 ]
 
@@ -270,6 +335,8 @@ PERGUNTAS_ADULTOS = [
 PISTAS_PERSONAGENS = [
     {
         "resposta": "Noé",
+        "tipo": "personagem",
+        "nivel": 1,
         "pistas": [
             "Fui avisado por Jeová sobre algo que as pessoas achavam impossível de acontecer.",
             "Construí algo enorme que levou muitos anos para ficar pronto.",
@@ -279,6 +346,8 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "Davi",
+        "tipo": "personagem",
+        "nivel": 1,
         "pistas": [
             "Eu era o mais novo de vários irmãos e cuidava de ovelhas.",
             "Enfrentei um guerreiro gigante confiando em Jeová.",
@@ -288,6 +357,8 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "Daniel",
+        "tipo": "personagem",
+        "nivel": 1,
         "pistas": [
             "Fui levado cativo para uma terra estrangeira quando ainda era jovem.",
             "Continuei orando a Jeová mesmo quando isso foi proibido.",
@@ -297,6 +368,8 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "Jonas",
+        "tipo": "personagem",
+        "nivel": 1,
         "pistas": [
             "Recebi uma missão, mas inicialmente tentei fugir dela.",
             "Pasei três dias em um lugar nada confortável.",
@@ -306,6 +379,8 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "Moisés",
+        "tipo": "personagem",
+        "nivel": 1,
         "pistas": [
             "Quando bebê, fui colocado em um cesto sobre as águas para ser salvo.",
             "Passei muitos anos como pastor antes de receber uma grande missão.",
@@ -315,6 +390,8 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "Jesus",
+        "tipo": "personagem",
+        "nivel": 1,
         "pistas": [
             "Meu nascimento foi anunciado por anjos.",
             "Eu pregava sobre o Reino de Deus e fazia muitos milagres.",
@@ -324,6 +401,8 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "Abraão",
+        "tipo": "personagem",
+        "nivel": 2,
         "pistas": [
             "Saí da minha terra sem saber exatamente para onde iria, confiando em Jeová.",
             "Fui chamado de amigo de Deus.",
@@ -333,6 +412,8 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "Ester",
+        "tipo": "personagem",
+        "nivel": 2,
         "pistas": [
             "Fui escolhida para ser rainha em um reino estrangeiro.",
             "Meu tio me incentivou a falar a favor do meu povo.",
@@ -342,6 +423,8 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "José",
+        "tipo": "personagem",
+        "nivel": 2,
         "pistas": [
             "Tive sonhos que mostravam coisas sobre o futuro.",
             "Fui vendido pelos meus próprios irmãos.",
@@ -351,6 +434,8 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "Elias",
+        "tipo": "personagem",
+        "nivel": 2,
         "pistas": [
             "Enfrentei profetas de uma falsa religião no monte Carmelo.",
             "Jeová respondeu com fogo do céu.",
@@ -360,12 +445,69 @@ PISTAS_PERSONAGENS = [
     },
     {
         "resposta": "Rute",
+        "tipo": "personagem",
+        "nivel": 2,
         "pistas": [
             "Deixei meu povo para ficar com minha sogra.",
             "Disse: 'O seu povo será o meu povo, e o seu Deus será o meu Deus.'",
             "Colhia espigas atrás dos ceifeiros e mostrei lealdade.",
         ],
         "referencias": "Livro de Rute capítulos 1 a 4",
+    },
+    {
+        "resposta": "Salmo 23",
+        "tipo": "passagem",
+        "nivel": 1,
+        "pistas": [
+            "Fala sobre um Pastor que guia e protege suas ovelhas.",
+            "Menciona pastos verdejantes e águas de descanso.",
+            "É um dos cânticos mais conhecidos, começando com 'Jeová é o meu Pastor'.",
+        ],
+        "referencias": "Salmo 23:1-6",
+    },
+    {
+        "resposta": "João 3:16",
+        "tipo": "passagem",
+        "nivel": 1,
+        "pistas": [
+            "Mostra o grande amor de Deus pela humanidade.",
+            "Fala de um Filho unigênito enviado para que todo aquele que exerce fé tenha vida eterna.",
+            "É um dos versículos mais citados quando se fala do amor de Deus.",
+        ],
+        "referencias": "João 3:16",
+    },
+    {
+        "resposta": "Isaías 11",
+        "tipo": "passagem",
+        "nivel": 2,
+        "pistas": [
+            "Descreve um tempo em que animais como o lobo e o cordeiro viverão em paz.",
+            "Mostra uma criança guiando animais que hoje seriam perigosos.",
+            "Fala de um renovo que sairá do toco de Jessé, trazendo justiça.",
+        ],
+        "referencias": "Isaías 11:1-10",
+    },
+    {
+        "resposta": "Revelação 21:3, 4",
+        "tipo": "passagem",
+        "nivel": 3,
+        "pistas": [
+            "Promete que Deus enxugará toda lágrima dos olhos.",
+            "Diz que não haverá mais morte, nem lamento, nem dor.",
+            "Fala de coisas anteriores que terão passado.",
+        ],
+        "referencias": "Revelação (Apocalipse) 21:3, 4",
+    },
+    {
+        "resposta": "Daniel 2",
+        "tipo": "passagem",
+        "nivel": 3,
+        "pistas": [
+            "Relata um sonho sobre uma grande imagem feita de vários metais.",
+            "Mostra uma pedra que atinge a imagem e se torna um grande monte.",
+            "Ajuda a entender a sucessão de potências mundiais e o Reino de Deus.",
+        ],
+        "referencias": "Daniel capítulo 2",
     },
 ]
 
@@ -374,7 +516,11 @@ def fazer_perguntas(lista_perguntas):
     pontos = 0
     for i, q in enumerate(lista_perguntas, start=1):
         limpar_tela()
-        print(f"Pergunta {i}/{len(lista_perguntas)}")
+        nivel = q.get("nivel")
+        if nivel is not None:
+            print(f"Level {nivel} - Pergunta {i}/{len(lista_perguntas)}")
+        else:
+            print(f"Pergunta {i}/{len(lista_perguntas)}")
         print("-" * 40)
         print(q["pergunta"])
         print()
@@ -427,21 +573,59 @@ def jogar_criancas():
 def jogar_adultos():
     limpar_tela()
     print("=== MODO ADULTOS ===")
-    print("Quiz de conhecimento bíblico para adultos: perguntas vão das mais simples às mais profundas.")
+    print("Quiz de conhecimento bíblico para adultos em níveis: complete um nível para desbloquear o próximo.")
     pausar()
 
-    pontos = fazer_perguntas(PERGUNTAS_ADULTOS)
+    # Níveis disponíveis nas perguntas de adultos
+    niveis_disponiveis = sorted({q.get("nivel", 1) for q in PERGUNTAS_ADULTOS})
+
+    total_pontos = 0
+    total_perguntas = 0
+    completou_todos_niveis = True
+
+    for nivel in niveis_disponiveis:
+        perguntas_nivel = [q for q in PERGUNTAS_ADULTOS if q.get("nivel", 1) == nivel]
+        if not perguntas_nivel:
+            continue
+
+        limpar_tela()
+        print(f"=== LEVEL {nivel} ===")
+        print("Para avançar para o próximo nível, é preciso ter um bom aproveitamento neste.")
+        pausar()
+
+        pontos_nivel = fazer_perguntas(perguntas_nivel)
+        total_pontos += pontos_nivel
+        total_perguntas += len(perguntas_nivel)
+
+        limpar_tela()
+        print(f"=== RESULTADO - LEVEL {nivel} ===")
+        print(f"Você acertou {pontos_nivel} de {len(perguntas_nivel)} perguntas neste nível.")
+
+        # Regra de aprovação: pelo menos metade, arredondando para cima
+        minimo_para_passar = (len(perguntas_nivel) + 1) // 2
+        if pontos_nivel >= minimo_para_passar:
+            print("Parabéns! Você passou para o próximo nível.")
+            pausar()
+        else:
+            print("Você ainda não desbloqueou o próximo nível.")
+            print("Use isso como motivação para revisar os textos bíblicos e tentar novamente.")
+            completou_todos_niveis = False
+            pausar()
+            break
 
     limpar_tela()
-    print("=== RESULTADO - ADULTOS ===")
-    print(f"Você acertou {pontos} de {len(PERGUNTAS_ADULTOS)} perguntas.")
+    print("=== RESULTADO GERAL - MODO ADULTOS ===")
+    print(f"Você acertou {total_pontos} de {total_perguntas} perguntas jogadas.")
 
-    if pontos == len(PERGUNTAS_ADULTOS):
-        print("Ótimo! Você mostrou bom entendimento e aplicação dos princípios bíblicos.")
-    elif pontos >= len(PERGUNTAS_ADULTOS) // 2:
-        print("Bom resultado. Continue se esforçando para aplicar o que aprende.")
+    if completou_todos_niveis and total_perguntas > 0:
+        if total_pontos == total_perguntas:
+            print("Excelente! Você completou todos os níveis com aproveitamento máximo.")
+        elif total_pontos >= total_perguntas // 2:
+            print("Muito bom! Você concluiu todos os níveis. Continue aprofundando seu conhecimento bíblico.")
+        else:
+            print("Você concluiu todos os níveis, mas sempre há espaço para revisar e fortalecer o entendimento.")
     else:
-        print("Veja isso como uma oportunidade para revisar os princípios e fortalecer sua fé.")
+        print("Você não concluiu todos os níveis desta vez. Que tal tentar novamente depois de revisar os textos?")
 
     pausar()
 
